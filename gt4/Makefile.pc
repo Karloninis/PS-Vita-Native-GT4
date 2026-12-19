@@ -1,0 +1,13 @@
+CXX := clang++
+F := -std=gnu++20 -O1 -w -I/opt/gt4gxm/snuri00/ps2-web-recomp/runtime/include -Igen_pc
+SRC := $(wildcard gen_pc/*.cpp)
+OBJ := $(patsubst gen_pc/%.cpp,obj_pc/%.o,$(SRC))
+VU := $(patsubst gen_vu_pc/%.cpp,obj_pc/vu_%.o,$(wildcard gen_vu_pc/*.cpp))
+ps2run: $(OBJ) $(VU) obj_pc/main.o
+	$(CXX) $^ /opt/gt4gxm/build/host/libps2runtime.a -lpthread -o $@
+obj_pc/main.o: pc_main.cpp
+	$(CXX) -std=gnu++20 -O2 -w -I/opt/gt4gxm/snuri00/ps2-web-recomp/runtime/include -c $< -o $@
+obj_pc/vu_%.o: gen_vu_pc/%.cpp
+	$(CXX) $(F) -O2 -c $< -o $@
+obj_pc/%.o: gen_pc/%.cpp
+	$(CXX) $(F) -c $< -o $@

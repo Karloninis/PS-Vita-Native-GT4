@@ -1,0 +1,1 @@
+60:cross:4 200:cross:4 340:cross:4 480:cross:4 600:down:4 640:down:4 700:cross:4  880:right:4 920:right:4 960:right:4 1000:right:4 1040:right:4 1080:right:4 1120:right:4 1160:right:4 1200:right:4 1240:right:4 1280:right:4 1320:right:4 1360:right:4 1400:right:4 1440:right:4 1480:right:4 1520:right:4 1700:cross:4 1840:cross:4 1980:cross:4 2600:cross:4

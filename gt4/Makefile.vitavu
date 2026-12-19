@@ -1,0 +1,5 @@
+SRC := $(wildcard /opt/gt4gxm/gt4/gen_vu_vita/*.cpp)
+OBJ := $(patsubst /opt/gt4gxm/gt4/gen_vu_vita/%.cpp,/opt/gt4gxm/gt4/obj_vita_vu/%.o,$(SRC))
+all: $(OBJ)
+/opt/gt4gxm/gt4/obj_vita_vu/%.o: /opt/gt4gxm/gt4/gen_vu_vita/%.cpp
+	arm-vita-eabi-g++ -std=gnu++20 -O2 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -DPS2_FAST_FLOAT -DPS2_VITA -DPS2_GPU_VU -DPS2_HW -ffp-contract=off -fno-math-errno -fno-trapping-math -frounding-math -I/opt/gt4gxm/gt4vita/core/runtime/include -I/opt/gt4gxm/gt4vita/core/runtime/src -I/opt/gt4gxm/gt4vita/core/recomp -I/opt/gt4gxm/gt4vita/gen -I/opt/gt4gxm/gt4vita -O3 -funsafe-math-optimizations -fno-associative-math -fno-reciprocal-math -fsigned-zeros -fno-tree-vectorize -fno-rounding-math -w -c $< -o $@.tmp && mv $@.tmp $@

@@ -1,0 +1,5 @@
+SRC := $(wildcard gen_probe2/*.cpp)
+OBJ := $(patsubst gen_probe2/%.cpp,obj_probe2/%.o,$(SRC))
+all: $(OBJ)
+obj_probe2/%.o: gen_probe2/%.cpp
+	clang++ -std=gnu++20 -O0 -w -I/opt/gt4gxm/gt4vita/core/runtime/include -Igen_probe2 -c $< -o $@.tmp && mv $@.tmp $@

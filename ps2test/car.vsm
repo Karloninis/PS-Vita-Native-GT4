@@ -1,0 +1,74 @@
+START:
+ NOP                           | XTOP vi14
+ NOP                           | LQ.xyzw vf20, 0(vi00)
+ NOP                           | LQ.xyzw vf21, 1(vi00)
+ NOP                           | LQ.xyzw vf22, 2(vi00)
+ NOP                           | LQ.xyzw vf23, 3(vi00)
+ NOP                           | LQ.xyzw vf24, 4(vi00)
+ NOP                           | LQ.xyzw vf25, 5(vi00)
+ NOP                           | LQ.xyzw vf26, 6(vi00)
+ NOP                           | LQ.xyzw vf27, 7(vi00)
+ NOP                           | LQ.xyzw vf28, 8(vi00)
+ NOP                           | LQ.xyzw vf29, 9(vi00)
+ NOP                           | LQ.xyzw vf30, 10(vi00)
+ NOP                           | LQ.xyzw vf31, 11(vi00)
+ NOP                           | LQ.xyzw vf19, 12(vi00)
+ NOP                           | LQ.xyzw vf18, 13(vi00)
+ NOP                           | LQ.xyzw vf17, 14(vi00)
+ NOP                           | LQ.xyzw vf15, 15(vi00)
+ NOP                           | LQ.xyzw vf14, 16(vi00)
+ NOP                           | LQ.xyzw vf16, 17(vi00)
+ FTOI0.w vf09, vf17            | ILW.x vi05, 0(vi14)
+ NOP                           | IADDIU vi02, vi14, 1
+ NOP                           | IADD vi06, vi05, vi05
+ NOP                           | IADD vi06, vi06, vi05
+ NOP                           | IADD vi03, vi02, vi06
+ NOP                           | IADDIU vi04, vi03, 0
+ NOP                           | IADDIU vi07, vi05, 0x7FFF
+ NOP                           | IADDIU vi07, vi07, 1
+ NOP                           | SQ.xyzw vf18, 0(vi03)
+ NOP                           | ISW.x vi07, 0(vi03)
+ NOP                           | IADDIU vi03, vi03, 1
+LOOP:
+ NOP                           | LQI.xyzw vf01, (vi02++)
+ NOP                           | LQI.xyzw vf02, (vi02++)
+ NOP                           | LQI.xyzw vf03, (vi02++)
+ MULAx.xyzw ACC, vf20, vf01x   | ISUBIU vi05, vi05, 1
+ MADDAy.xyzw ACC, vf21, vf01y  | IADDIU vi03, vi03, 3
+ MADDAz.xyzw ACC, vf22, vf01z  | NOP
+ MADDw.xyzw vf04, vf23, vf00w  | NOP
+ ITOF0.xyz vf02, vf02          | NOP
+ ITOF0.xyz vf03, vf03          | NOP
+ NOP                           | NOP
+ MUL.xyz vf10, vf04, vf16      | DIV Q, vf00w, vf04w
+ MULAx.xyz ACC, vf26, vf02x    | NOP
+ MADDAy.xyz ACC, vf27, vf02y   | NOP
+ MADDz.xyz vf05, vf28, vf02z   | NOP
+ CLIPw.xyz vf10, vf04w         | NOP
+ MULA.xyz ACC, vf02, vf15      | NOP
+ MADDw.xyz vf11, vf14, vf00w   | NOP
+ MAXx.xyz vf05, vf05, vf00x    | NOP
+ MULq.xyz vf07, vf04, Q        | WAITQ
+ MULq.xyz vf11, vf11, Q        | FCAND vi01, 0x3FFFF
+ NOP                           | IADDIU vi01, vi01, 0x7FFF
+ MULAx.xyz ACC, vf29, vf05x    | NOP
+ MADDAy.xyz ACC, vf30, vf05y   | NOP
+ MADDAz.xyz ACC, vf31, vf05z   | NOP
+ MADDw.xyz vf06, vf19, vf00w   | SQ.xyz vf11, -3(vi03)
+ MULA.xyz ACC, vf07, vf24      | NOP
+ MADDw.xyz vf07, vf25, vf00w   | NOP
+ NOP                           | NOP
+ MUL.xyz vf06, vf06, vf03      | NOP
+ NOP                           | NOP
+ FTOI4.xyz vf08, vf07          | NOP
+ NOP                           | NOP
+ MINIx.xyz vf06, vf06, vf17x   | NOP
+ NOP                           | NOP
+ NOP                           | SQ.xyz vf08, -1(vi03)
+ NOP                           | ISW.w vi01, -1(vi03)
+ FTOI0.xyz vf09, vf06          | NOP
+ NOP                           | IBNE vi05, vi00, LOOP
+ NOP                           | SQ.xyzw vf09, -2(vi03)
+ NOP                           | XGKICK vi04
+ NOP[E]                        | NOP
+ NOP                           | NOP

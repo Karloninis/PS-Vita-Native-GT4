@@ -1,0 +1,5 @@
+SRC := $(wildcard gen_hot/*.cpp)
+OBJ := $(patsubst gen_hot/%.cpp,obj_hot/%.o,$(SRC))
+all: $(OBJ)
+obj_hot/%.o: gen_hot/%.cpp
+	arm-vita-eabi-g++ -std=gnu++20 -O2 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -DPS2_FAST_FLOAT -DPS2_VITA -DPS2_GPU_VU -DPS2_HW -ffp-contract=off -fno-math-errno -fno-trapping-math -frounding-math -I/opt/gt4gxm/gt4vita/core/runtime/include -I/opt/gt4gxm/gt4vita/core/runtime/src -I/opt/gt4gxm/gt4vita/core/recomp -I/opt/gt4gxm/gt4vita/gen -I/opt/gt4gxm/gt4vita -fomit-frame-pointer -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -fcall-used-r4 -fcall-used-r5 -fcall-used-r6 -fcall-used-s16 -fcall-used-s17 -fcall-used-s18 -fcall-used-s19 -fcall-used-s20 -fcall-used-s21 -fcall-used-s22 -fcall-used-s23 -fcall-used-s24 -fcall-used-s25 -fcall-used-s26 -fcall-used-s27 -fcall-used-s28 -fcall-used-s29 -fcall-used-s30 -fcall-used-s31 -ffunction-sections -I/opt/gt4gxm/gt4/gen_hot -w -c $< -o $@.tmp && mv $@.tmp $@

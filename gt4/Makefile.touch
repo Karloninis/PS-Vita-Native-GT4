@@ -1,0 +1,8 @@
+D := /opt/gt4gxm/gt4vita
+GEN ?= /tmp/ef
+OUT ?= ef_pc
+F := -DPS2_EE_TOUCH -std=gnu++20 -O1 -fno-inline-functions -w -DPS2_HW -DPS2_GPU_VU -I$(D)/core/runtime/include -I$(D)/core/runtime/src -I$(D)/core/recomp -I$(GEN) $(X)
+SRC := $(wildcard $(GEN)/*.cpp)
+all: $(patsubst $(GEN)/%.cpp,$(OUT)/%.o,$(SRC))
+$(OUT)/%.o: $(GEN)/%.cpp
+	clang++ $(F) -c $< -o $@.tmp && mv $@.tmp $@
